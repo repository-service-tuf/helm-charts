@@ -2,10 +2,10 @@ rstuf-api:
   initContainers:
     - name: wait-for-valkey
       image: busybox:1.37
-      command: ['sh', '-c', 'until nc -z rstuf-demo-valkey.rstuf.svc.cluster.local 6379 ; do echo "waiting for Valkey..."; sleep 2; done;']
+      command: ['sh', '-c', 'until nc -z rstuf-valkey.rstuf.svc.cluster.local 6379 ; do echo "waiting for Valkey..."; sleep 2; done;']
   backend:
-    brokerServer: redis://rstuf-demo-valkey.rstuf.svc.cluster.local
-    redisServer: redis://rstuf-demo-valkey.rstuf.svc.cluster.local
+    brokerServer: redis://rstuf-valkey.rstuf.svc.cluster.local
+    redisServer: redis://rstuf-valkey.rstuf.svc.cluster.local
   ingress:
     enabled: true
     hosts:
@@ -19,14 +19,14 @@ rstuf-worker:
   initContainers:
     - name: wait-for-valkey
       image: busybox:1.37
-      command: ['sh', '-c', 'until nc -z rstuf-demo-valkey.rstuf.svc.cluster.local 6379 ; do echo "waiting for Valkey..."; sleep 2; done;']
+      command: ['sh', '-c', 'until nc -z rstuf-valkey.rstuf.svc.cluster.local 6379 ; do echo "waiting for Valkey..."; sleep 2; done;']
     - name: wait-for-postgres
       image: busybox:1.37
-      command: ['sh', '-c', 'until nc -z rstuf-demo-postgres.rstuf.svc.cluster.local 5432; do echo "waiting for Postgres..."; sleep 2; done;']
+      command: ['sh', '-c', 'until nc -z rstuf-postgres.rstuf.svc.cluster.local 5432; do echo "waiting for Postgres..."; sleep 2; done;']
   backend:
-    dbServer: "postgresql://postgres:postgres@rstuf-demo-postgres.rstuf.svc.cluster.local/rstuf"
-    brokerServer: redis://rstuf-demo-valkey.rstuf.svc.cluster.local
-    redisServer: redis://rstuf-demo-valkey.rstuf.svc.cluster.local
+    dbServer: "postgresql://postgres:postgres@rstuf-postgres.rstuf.svc.cluster.local/rstuf"
+    brokerServer: redis://rstuf-valkey.rstuf.svc.cluster.local
+    redisServer: redis://rstuf-valkey.rstuf.svc.cluster.local
   storage:
     type: "AWSS3"
     s3Bucket: "tuf-metadata"
@@ -34,7 +34,7 @@ rstuf-worker:
     accessKey: "s3-keyid"
     secretKey: "s3-access-key"
     region: "us-east-1"
-    endpoint: "http://rstuf-demo-localstack.rstuf.svc.cluster.local:4566"
+    endpoint: "http://rstuf-localstack.rstuf.svc.cluster.local:4566"
 
 valkey:
   enabled: true
